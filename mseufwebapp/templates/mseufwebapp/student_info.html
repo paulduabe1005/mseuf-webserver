@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+    <link rel="icon" type="image/png" href="{% static 'mseufwebapp/images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/register.css' %}">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+            <h1>Enverga University</h1>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="left-section">
+            <h2><span class="icon">▌</span> Student Information</h2>
+            <h4>Instructions</h4>
+            <ul>
+                <li>Provide complete and accurate student details.</li>
+                <li>All required fields must be filled before submission.</li>
+                <li>Ensure your student ID and email address are valid.</li>
+            </ul>
+        </section>
+
+        <section class="right-section">
+            <div class="form-header">Enter Student Information</div>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© ICT Department — Enverga University Foundation</p>
+    </footer>
+</body>
+</html>

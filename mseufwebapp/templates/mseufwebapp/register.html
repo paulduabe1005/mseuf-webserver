@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account</title>
+    <link rel="icon" type="image/png" href="{% static 'mseufwebapp/images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/register.css' %}">
+</head>
+
+<body>
+
+    
+
+    <header>
+        <div class="header-container">
+            <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+            <h1>Enverga University</h1>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="left-section">
+            <h2><span class="icon">▌</span> Register Account</h2>
+            <h4>Instructions</h4>
+            <ul>
+                <li>Please enter your username, email address, and password in the space provided.</li>
+                <li>Password must be at least 3 characters.</li>
+                <li>Click “Register”.</li>
+                <li>If registration is successful, you’ll be logged in automatically.</li>
+                <li>If you already have an account, click <a href="{% url 'login' %}">here</a> to login.</li>
+            </ul>
+        </div>
+
+        <div class="right-section">
+            <div class="form-header">Register an Account</div>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© ICT Department — Enverga University Foundation</p>
+    </footer>
+</body>
+</html>

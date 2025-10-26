@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Proof List</title>
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/payment_proof.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="header-container">
+        <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+        <h1>Enverga University</h1>
+    </div>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <ul class="nav-icons">
+        <li><a href="{% url 'dashboard' %}"><img src="{% static 'mseufwebapp/images/icons/dashboard.png' %}" class="nav-icon"><span>Dashboard</span></a></li>
+        <li><a href="{% url 'enrollment_summary' %}"><img src="{% static 'mseufwebapp/images/icons/enrollment.png' %}" class="nav-icon"><span>Enrollment</span></a></li>
+        <li><a href="{% url 'grades' %}"><img src="{% static 'mseufwebapp/images/icons/grades.png' %}" class="nav-icon"><span>Grades</span></a></li>
+        <li><a href="{% url 'faculty_evaluation' %}"><img src="{% static 'mseufwebapp/images/icons/evaluate.png' %}" class="nav-icon"><span>Evaluate</span></a></li>
+
+        <!-- Payment Dropdown -->
+        <li class="dropdown">
+            <a href="#"><img src="{% static 'mseufwebapp/images/icons/payment.png' %}" class="nav-icon"><span>Payment ▾</span></a>
+            <ul class="dropdown-content">
+                <li><a href="{% url 'ledger' %}">Ledger</a></li>
+                <li><a href="{% url 'payment_proof_list' %}">Payment Proof List</a></li>
+                <li><a href="{% url 'upload_payment_proof' %}">Upload Payment Proof</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#"><img src="{% static 'mseufwebapp/images/icons/osas.png' %}" class="nav-icon"><span>OSAS</span></a></li>
+        <li><a href="#"><img src="{% static 'mseufwebapp/images/icons/account.png' %}" class="nav-icon"><span>Account</span></a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="{% url 'user_logout' %}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+    <h2 class="dashboard-title">Payment Proof</h2>
+
+    <div class="dashboard-card">
+        <div class="upload-section">
+            <a href="{% url 'upload_payment_proof' %}" class="btn-upload">
+                <i class="fas fa-upload"></i> Upload Payment Proof
+            </a>
+        </div>
+
+        <div class="info-alert">
+            <i class="fas fa-info-circle"></i> Please check your ledger to verify if payment is already posted.
+        </div>
+
+        <table class="payment-table">
+            <thead>
+                <tr>
+                    <th>Date of Payment</th>
+                    <th>Payment Channel</th>
+                    <th>Payment For</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proof in payment_proofs %}
+                <tr>
+                    <td>{{ proof.date_of_payment }}</td>
+                    <td>{{ proof.payment_channel }}</td>
+                    <td>{{ proof.payment_for }}</td>
+                    <td>{{ proof.status }}</td>
+                    <td>{{ proof.remarks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="no-data">No payment proof uploaded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer>
+    <p>© ICT Department — Enverga University Foundation</p>
+</footer>
+</body>
+</html>

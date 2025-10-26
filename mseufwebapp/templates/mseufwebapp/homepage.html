@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSEUF Campuses — Student Information System</title>
+    <link rel="icon" type="image/png" href="{% static 'mseufwebapp/images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/home.css' %}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+            <h1>Enverga University</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="intro">
+            <h2>Welcome to MSEUF Branch Portal</h2>
+            <p>Select your campus below to access student services like enrollment, grades, and payments.</p>
+        </section>
+
+        <section class="campus-grid">
+            <div class="campus-card">
+                <img src="{% static 'mseufwebapp/images/candelaria.png' %}" alt="Candelaria Campus">
+                <h3>Candelaria Campus</h3>
+                <p>Explore enrollment, student records, and announcements for the Candelaria branch.</p>
+                <a href="{% url 'login' %}" class="btn">View More</a>
+            </div>
+
+            <div class="campus-card">
+                <img src="{% static 'mseufwebapp/images/sampaloc.png' %}" alt="Sampaloc Campus">
+                <h3>Sampaloc Campus</h3>
+                <p>Access your dashboard, grades, and official MSEUF Sampaloc student services.</p>
+                <a href="{% url 'login' %}" class="btn">View More</a>
+            </div>
+
+            <div class="campus-card">
+                <img src="{% static 'mseufwebapp/images/catanauan.png' %}" alt="Catanauan Campus">
+                <h3>Catanauan Campus</h3>
+                <p>Find everything you need as a student of MSEUF Catanauan.</p>
+                <a href="{% url 'login' %}" class="btn">View More</a>
+            </div>
+
+            <div class="campus-card">
+                <img src="{% static 'mseufwebapp/images/calauag.png' %}" alt="Calauag Campus">
+                <h3>Calauag Campus</h3>
+                <p>Stay updated with announcements, billing, and more from MSEUF Calauag.</p>
+                <a href="{% url 'login' %}" class="btn">View More</a>
+            </div>
+
+            <div class="campus-card">
+                <img src="{% static 'mseufwebapp/images/sanantonio.png' %}" alt="San Antonio Campus">
+                <h3>San Antonio Campus</h3>
+                <p>View student updates and connect to services at MSEUF San Antonio branch.</p>
+                <a href="{% url 'login' %}" class="btn">View More</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© ICT Department — Enverga University Foundation</p>
+    </footer>
+
+</body>
+</html>

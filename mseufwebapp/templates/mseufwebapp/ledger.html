@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger</title>
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/ledger.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+        <h1>Enverga University</h1>
+    </div>
+</header>
+
+<nav class="navbar">
+    <ul class="nav-icons">
+        <li><a href="{% url 'dashboard' %}"><img src="{% static 'mseufwebapp/images/icons/dashboard.png' %}" class="nav-icon"><span>Dashboard</span></a></li>
+        <li><a href="{% url 'enrollment_summary' %}"><img src="{% static 'mseufwebapp/images/icons/enrollment.png' %}" class="nav-icon"><span>Enrollment</span></a></li>
+        <li><a href="{% url 'grades' %}"><img src="{% static 'mseufwebapp/images/icons/grades.png' %}" class="nav-icon"><span>Grades</span></a></li>
+        <li><a href="{% url 'faculty_evaluation' %}"><img src="{% static 'mseufwebapp/images/icons/evaluate.png' %}" class="nav-icon"><span>Evaluate</span></a></li>
+
+        <!-- Payment dropdown -->
+        <li class="dropdown">
+            <a href="#"><img src="{% static 'mseufwebapp/images/icons/payment.png' %}" class="nav-icon"><span>Payment</span> <i class="fa-solid fa-caret-down"></i></a>
+            <ul class="dropdown-content">
+                <li><a href="{% url 'ledger' %}">Ledger</a></li>
+                <li><a href="{% url 'payment_proof_list' %}">Payment Proof List</a></li>
+                <li><a href="{% url 'upload_payment_proof' %}">Upload Payment Proof</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#"><img src="{% static 'mseufwebapp/images/icons/osas.png' %}" class="nav-icon"><span>OSAS</span></a></li>
+        <li><a href="#"><img src="{% static 'mseufwebapp/images/icons/account.png' %}" class="nav-icon"><span>Account</span></a></li>
+    </ul>
+
+    <div class="nav-right">
+        <a href="{% url 'user_logout' %}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<main>
+    <h2 class="dashboard-title">Student Ledger</h2>
+
+    <div class="dashboard-card" style="width: 90%; margin: 0 auto;">
+        <table class="subject-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Adjustment</th>
+                    <th>Amount Paid</th>
+                    <th>Balance</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.date|date:"m/d/Y" }}</td>
+                    <td>{{ payment.adjustment|floatformat:2 }}</td>
+                    <td>{{ payment.amount_paid|floatformat:2 }}</td>
+                    <td>{{ payment.balance|floatformat:2 }}</td>
+                    <td>{{ payment.remarks }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No ledger records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="summary">
+            <p>Original Tuition Fee: <strong>₱ {{ original_tuition|floatformat:2 }}</strong></p>
+            <p>New Tuition Fee: <strong>₱ {{ new_tuition|floatformat:2 }}</strong></p>
+            <p>Remaining Balance: <strong>₱ {{ remaining_balance|floatformat:2 }}</strong></p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© ICT Department — Enverga University Foundation</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-bHuD0n+3GzR5FQaxXkpUuZQljjF8XbV+PT0X5V1WujR1NjFZxD0mI3dMka9gkS1fYpDXeZ0j7c1O5VY6cQZo5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+        <h1>Enverga University</h1>
+    </div>
+</header>
+
+<nav class="navbar">
+    <ul class="nav-icons">
+        <li>
+            <a href="{% url 'dashboard' %}">
+                <img src="{% static 'mseufwebapp/images/icons/dashboard.png' %}" alt="Dashboard" class="nav-icon">
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'enrollment_summary' %}">
+                <img src="{% static 'mseufwebapp/images/icons/enrollment.png' %}" alt="Enrollment" class="nav-icon">
+                <span>Enrollment</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'grades' %}">
+                <img src="{% static 'mseufwebapp/images/icons/grades.png' %}" alt="Grades" class="nav-icon">
+                <span>Grades</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'faculty_evaluation' %}">
+                <img src="{% static 'mseufwebapp/images/icons/evaluate.png' %}" alt="Evaluate" class="nav-icon">
+                <span>Evaluate</span>
+            </a>
+        </li>
+        
+
+        <li class="dropdown">
+            <a href="#"><img src="{% static 'mseufwebapp/images/icons/payment.png' %}" class="nav-icon"><span>Payment</span> <i class="fa-solid fa-caret-down"></i></a>
+            <ul class="dropdown-content">
+                <li><a href="{% url 'ledger' %}">Ledger</a></li>
+                <li><a href="{% url 'payment_proof_list' %}">Payment Proof List</a></li>
+                <li><a href="{% url 'upload_payment_proof' %}">Upload Payment Proof</a></li>
+            </ul>
+        </li>
+
+
+        <li>
+            <a href="#">
+                <img src="{% static 'mseufwebapp/images/icons/osas.png' %}" alt="OSAS" class="nav-icon">
+                <span>OSAS</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                <img src="{% static 'mseufwebapp/images/icons/account.png' %}" alt="Account" class="nav-icon">
+                <span>Account</span>
+            </a>
+        </li>
+    </ul>
+    <div class="nav-right">
+        <a href="{% url 'user_logout' %}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<main>
+    {% if student_info %}
+        <h2 class="dashboard-title">
+            Welcome, {{ student_info.student_name }}!
+        </h2>
+    {% else %}
+        <h2 class="dashboard-title">
+            Welcome, {{ request.user.username }}!
+        </h2>
+    {% endif %}
+
+    <div class="dashboard-grid">
+        <!-- Student Info -->
+        <div class="dashboard-card profile">
+            <h3>Student Information</h3>
+            {% if student_info %}
+            <table class="info-table">
+                <tbody>
+                    <tr>
+                        <th>ID</th>
+                        <td>{{ student_info.student_id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Name</th>
+                        <td>{{ student_info.student_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Course</th>
+                        <td>{{ student_info.course }}</td>
+                    </tr>
+                    <tr>
+                        <th>Year Level</th>
+                        <td>{{ student_info.year_level }}</td>
+                    </tr>
+                    
+                    <tr>
+                        <th>Campus</th>
+                        <td>{{ student_info.campus }}</td>
+                    </tr>
+                    <tr>
+                        <th>Contact</th>
+                        <td>{{ student_info.contact_number|default:"N/A" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td>{{ student_info.address|default:"N/A" }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            {% else %}
+                <p>No student information available.</p>
+            {% endif %}
+        </div>
+
+        <!-- Enrolled Subjects -->
+        <div class="dashboard-card subjects">
+            <h3>Enrolled Subjects</h3>
+            {% if enrollments %}
+                <table class="subject-table">
+                    <thead>
+                        <tr>
+                            
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Units</th>
+                            <th>Hours</th>
+                            <th>Professor</th>
+                            <th>Schedule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in enrollments %}
+                        <tr>
+                            <td>{{ e.subject.code }}</td>
+                            <td>{{ e.subject.name }}</td>
+                            <td>{{ e.subject.units }}</td>
+                            <td>{{ e.subject.hours }}</td>
+                            <td>{{ e.professor.name }}</td>
+                            <td>{{ e.schedule.days }} - {{ e.schedule.time }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                
+            {% else %}
+                <p>No enrolled subjects.</p>
+            {% endif %}
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© ICT Department — Enverga University Foundation</p>
+</footer>
+
+</body>
+</html>

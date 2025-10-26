@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm Grade</title>
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/enrollment_summary.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+        <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo" class="logo">
+        <h1>Enverga University</h1>
+    </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <ul class="nav-icons">
+        <li>
+            <a href="{% url 'dashboard' %}">
+                <img src="{% static 'mseufwebapp/images/icons/dashboard.png' %}" alt="Dashboard" class="nav-icon">
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'enrollment_summary' %}">
+                <img src="{% static 'mseufwebapp/images/icons/enrollment.png' %}" alt="Enrollment" class="nav-icon">
+                <span>Enrollment</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'grades' %}" class="active">
+                <img src="{% static 'mseufwebapp/images/icons/grades.png' %}" alt="Grades" class="nav-icon">
+                <span>Grades</span>
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'faculty_evaluation' %}">
+                <img src="{% static 'mseufwebapp/images/icons/evaluate.png' %}" alt="Evaluate" class="nav-icon">
+                <span>Evaluate</span>
+            </a>
+        </li>
+        
+
+        <li class="dropdown">
+            <a href="#"><img src="{% static 'mseufwebapp/images/icons/payment.png' %}" class="nav-icon"><span>Payment</span> <i class="fa-solid fa-caret-down"></i></a>
+            <ul class="dropdown-content">
+                <li><a href="{% url 'ledger' %}">Ledger</a></li>
+                <li><a href="{% url 'payment_proof_list' %}">Payment Proof List</a></li>
+                <li><a href="{% url 'upload_payment_proof' %}">Upload Payment Proof</a></li>
+            </ul>
+        </li>
+
+
+        <li>
+            <a href="#">
+                <img src="{% static 'mseufwebapp/images/icons/osas.png' %}" alt="OSAS" class="nav-icon">
+                <span>OSAS</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                <img src="{% static 'mseufwebapp/images/icons/account.png' %}" alt="Account" class="nav-icon">
+                <span>Account</span>
+            </a>
+        </li>
+    </ul>
+    <div class="nav-right">
+        <a href="{% url 'user_logout' %}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+    <div class="grade-header">
+        <i class="fa-solid fa-list-check fa-lg" style="color:#800000;"></i>
+        <h1>Midterm Grade</h1>
+    </div>
+
+    <div class="semester-select">
+        <label for="semester"><strong>Semester:</strong></label>
+        <select id="semester" name="semester">
+            <option>First Semester AY 25–26</option>
+            <option>Second Semester AY 25–26</option>
+        </select>
+    </div>
+
+    <table class="grades-table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th style="text-align:center;">Midterm</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if grades %}
+                {% for g in grades %}
+                <tr>
+                    <td>
+                        <div class="subject-name">{{ g.subject.code }} : {{ g.subject.name }}</div>
+                        <div class="subject-info">Section: {{ g.section }} - ({{ g.subject.units }} unit/s)</div>
+                    </td>
+                    <td class="grade-value">
+                        {{ g.midterm_grade }}<br>
+                        {% if g.midterm_grade >= 75 %}
+                            <span class="status passed">PASSED</span>
+                        {% else %}
+                            <span class="status failed">FAILED</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="2">No grades available.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <div class="back-btn">
+        <a href="{% url 'dashboard' %}" class="btn">← Back to Dashboard</a>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© ICT Department — Enverga University Foundation</p>
+</footer>
+
+</body>
+</html>

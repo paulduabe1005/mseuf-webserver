@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{% static 'mseufwebapp/images/logo.png' %}">
+    <title>MSEUF Student Information System</title>
+    <link rel="stylesheet" href="{% static 'mseufwebapp/css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{% static 'mseufwebapp/images/mseuf-logo.png' %}" alt="MSEUF Logo">
+        <h1>Enverga University</h1>
+       
+    </div>
+    <div class="header-buttons">
+        <a href="{% url 'homepage' %}" class="btn">Back</a>
+        <a href="{% url 'login' %}" class="btn">Login</a>
+    </div>
+
+</header>
+
+<main class="container">
+    <div class="video-section">
+        <h3> Online Payment Tutorials</h3>
+        <iframe width="800" height="400" src="https://www.youtube.com/embed/R7cgCWnGZDk" 
+        title="MSEUF Online Payment Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="login-section">
+        <h2> User Login</h2>
+        
+        
+        
+        <form method="POST" action="">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Login</button>
+        </form>
+
+
+        <div class="links">
+            <a href="#">Reset Password</a> | 
+            <a href="{% url 'register' %}">Register Account</a>
+        </div>
+    </div>
+</main>
+
+    <footer>
+        <p>© ICT Department - Enverga University Foundation</p>
+    </footer>
+
+</body>
+</html>

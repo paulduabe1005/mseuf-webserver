@@ -1,0 +1,490 @@
+/* General Layout */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+/* HEADER STYLING */
+header {
+    background-color: #800000;
+    color: white;
+    padding: 15px 40px;
+    border-bottom: 5px solid #a52a2a;
+}
+
+/* This makes the logo and text align horizontally */
+.header-container {
+    display: flex;
+    align-items: center; /* Vertically center text with logo */
+    gap: 15px; /* space between logo and title */
+}
+
+/* Adjust logo size if needed */
+.logo {
+    width: 60px;
+    height: auto;
+}
+
+/* Adjust title spacing */
+.header-container h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+
+/* Navbar */
+.navbar {
+    background-color: #4d0000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+}
+
+.nav-icons {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-icons a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.nav-icons a:hover {
+    color: #ffb3b3;
+}
+
+.nav-icons img.nav-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 5px;
+    transition: filter 0.3s;
+}
+
+.nav-icons img.nav-icon:hover {
+    filter: brightness(1.3) sepia(0.2) saturate(3);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.logout-btn {
+    background-color: #b30000;
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Main Dashboard Title */
+.dashboard-title {
+    text-align: center;
+    color: #800000;
+    font-size: 30px;
+    margin: 40px 0 20px;
+    font-weight: bold;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin: 0 auto 60px;
+    max-width: 1200px;
+}
+
+/* Dashboard Card (boxes) */
+.dashboard-card {
+    background-color: white;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    padding: 25px;
+    width: 520px;
+    box-shadow: 0 4px 12px rgba(128, 0, 0, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(128, 0, 0, 0.25);
+}
+
+/* Card Titles */
+.dashboard-card h3 {
+    color: #800000;
+    border-bottom: 2px solid #800000;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* Info Table */
+.info-table, .subject-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fffafa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.info-table th,
+.info-table td,
+.subject-table th,
+.subject-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.info-table th {
+    background-color: #800000;
+    color: white;
+    width: 35%;
+}
+
+.subject-table th {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+}
+
+.subject-table td {
+    text-align: center;
+}
+
+/* Table Row Hover Effect */
+.subject-table tr:hover {
+    background-color: #f4f0f0;
+}
+
+/* Total Units */
+.total-units {
+    text-align: right;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #800000;
+}
+
+/* Footer */
+footer {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    margin-top: 50px;
+}
+
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown .fa-caret-down {
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 200px;
+    top: 40px;
+    left: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    z-index: 100;
+}
+
+.dropdown-content li {
+    list-style: none;
+}
+
+.dropdown-content a {
+    color: #333;
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+    background-color: #f9f9f9;
+    color: #800000;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+
+/* ========================= */
+/* UPLOAD PAYMENT PROOF FORM */
+/* ========================= */
+
+.dashboard-card form {
+    background-color: #fff;
+    border: 1.5px solid #800000;
+    border-radius: 8px;
+    padding: 30px 40px;
+    box-shadow: 0 2px 8px rgba(128, 0, 0, 0.15);
+}
+
+.dashboard-card p strong {
+    color: #800000;
+}
+
+.dashboard-card hr {
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin: 15px 0;
+}
+
+/* Label Styling */
+form label {
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* Input and Dropdown Styling */
+form input[type="text"],
+form input[type="date"],
+form input[type="number"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #800000;
+    box-shadow: 0 0 5px rgba(128, 0, 0, 0.3);
+    outline: none;
+}
+
+/* Form layout (2-column rows) */
+form .form-row {
+    display: flex;
+    gap: 20px;
+}
+
+form .form-row > div {
+    flex: 1;
+}
+
+/* File input note */
+form .note {
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.btn-cancel,
+.btn-success {
+    border: none;
+    padding: 10px 35px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.3s ease;
+}
+
+/* Cancel (Maroon) */
+.btn-cancel {
+    background-color: #800000;
+}
+
+.btn-cancel:hover {
+    background-color: #a52a2a;
+}
+
+/* Submit (Green) */
+.btn-success {
+    background-color: #006400;
+}
+
+.btn-success:hover {
+    background-color: #008000;
+}
+
+/* Add responsive layout for smaller screens */
+@media (max-width: 768px) {
+    form .form-row {
+        flex-direction: column;
+    }
+}
+
+
+/* Center and minimize the Upload Payment Proof form */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 70vh;
+    padding: 0;
+    margin: 0;
+}
+
+/* Dashboard Card - compact form box */
+.dashboard-card {
+    width: 400px !important;
+    margin: 20px auto;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(128, 0, 0, 0.2);
+}
+
+/* Title adjustment */
+.dashboard-title {
+    text-align: center;
+    color: #800000;
+    font-size: 24px;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+/* Compact form spacing */
+.dashboard-card form {
+    padding: 10px 40px;
+    background-color: #fff;
+}
+
+/* Compact label and input spacing */
+form label {
+    margin-bottom: 3px;
+    font-size: 0.85rem;
+}
+
+form input[type="text"],
+form input[type="date"],
+form input[type="number"],
+form input[type="file"],
+form select {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    font-size: 0.85rem;
+}
+
+/* Compact button alignment */
+.form-buttons {
+    margin-top: 10px;
+    gap: 15px;
+}
+
+.btn-cancel,
+.btn-success {
+    padding: 8px 22px;
+    font-size: 0.85rem;
+}
+
+
+/* ===== Payment Proof List Styling ===== */
+
+.upload-section {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+}
+
+.btn-upload {
+    background-color: #800000;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-upload:hover {
+    background-color: #a52a2a;
+}
+
+/* Alert box */
+.info-alert {
+    background-color: #e3f2fd;
+    border-left: 5px solid #800000;
+    color: #333;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Table */
+.payment-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+}
+
+.payment-table th {
+    background-color: #f8f8f8;
+    color: #333;
+    font-weight: bold;
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.payment-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.payment-table .no-data {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
